@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '0 6,14,22 * * *'
 
+# Only one picker may update the destination index at a time; a later run waits for the running one.
+concurrency:
+  group: repacker
+  cancel-in-progress: false
+
 jobs:
   unittest:
     name: Code Test Repacker
